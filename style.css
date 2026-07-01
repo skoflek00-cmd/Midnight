@@ -772,6 +772,7 @@ section {
   align-items: center;
   gap: 0.5rem;
   min-width: 180px;
+  text-decoration: none;
 }
 
 .contact-person:hover {
@@ -794,6 +795,47 @@ section {
   font-weight: 700;
   color: var(--text-primary);
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.contact-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+.contact-separator::before {
+  content: '';
+  height: 1px;
+  flex: 1;
+  max-width: 120px;
+  background: linear-gradient(to left, var(--border-color), rgba(255, 255, 255, 0));
+}
+
+.contact-separator::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  max-width: 120px;
+  background: linear-gradient(to right, var(--border-color), rgba(255, 255, 255, 0));
+}
+
+.contact-separator span {
+  padding: 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+.contact-discord-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  text-decoration: none;
 }
 
 /* Footer */
