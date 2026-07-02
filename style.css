@@ -435,7 +435,7 @@ section {
   background: var(--bg-secondary);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  scroll-margin-top: 90px;
+  scroll-margin-top: 115px;
 }
 
 .showcase-grid {
@@ -719,6 +719,7 @@ section {
   border-top: 1px solid var(--border-color);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: 120px;
 }
 
 .contact-box {
@@ -838,6 +839,54 @@ section {
   text-decoration: none;
 }
 
+/* Join / Recruitment Section */
+.join-section {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding: 100px 0;
+  position: relative;
+  scroll-margin-top: 90px;
+}
+
+.join-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.join-left {
+  text-align: left;
+}
+
+.join-right {
+  background: linear-gradient(135deg, rgba(20, 20, 31, 0.4) 0%, rgba(15, 15, 24, 0.6) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.join-right h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--accent-blue);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 992px) {
+  .join-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
 /* Footer */
 footer {
   background: #050508;
@@ -895,10 +944,12 @@ footer {
     filter: hue-rotate(0deg);
     text-shadow: 0 0 10px var(--accent-blue), 0 0 20px var(--accent-cyan), 0 0 30px rgba(59, 130, 246, 0.8);
   }
+
   50% {
     filter: hue-rotate(180deg);
     text-shadow: 0 0 15px var(--accent-cyan), 0 0 30px var(--accent-blue), 0 0 45px rgba(59, 130, 246, 1);
   }
+
   100% {
     filter: hue-rotate(360deg);
     text-shadow: 0 0 10px var(--accent-blue), 0 0 20px var(--accent-cyan), 0 0 30px rgba(59, 130, 246, 0.8);
@@ -1064,7 +1115,7 @@ footer {
   }
 
   nav.active {
-    max-height: 420px;
+    max-height: 480px;
     opacity: 1;
     visibility: visible;
     padding: 1.5rem 0 2rem 0;
@@ -1182,5 +1233,191 @@ footer {
   .back-to-top svg {
     width: 20px;
     height: 20px;
+  }
+}
+
+/* Warp Overlay & Click Animation */
+.warp-overlay {
+  position: fixed;
+  top: -2.5vh;
+  left: -2.5vw;
+  width: 105vw;
+  height: 105vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  overflow: hidden;
+}
+
+.warp-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.shake-active .warp-message {
+  animation: screenShake 0.4s infinite;
+}
+
+/* Warp speed lines effect */
+.warp-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle, transparent 20%, #000 80%),
+    repeating-linear-gradient(0deg, rgba(59, 130, 246, 0.1) 0px, rgba(59, 130, 246, 0.1) 1px, transparent 1px, transparent 10px),
+    repeating-linear-gradient(90deg, rgba(6, 182, 212, 0.1) 0px, rgba(6, 182, 212, 0.1) 1px, transparent 1px, transparent 10px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  animation: warpTunnel 1.5s infinite linear;
+}
+
+.warp-overlay.active .warp-stars {
+  animation: warpTunnelActive 1.5s infinite cubic-bezier(0.15, 0.85, 0.35, 1);
+}
+
+@keyframes warpTunnelActive {
+  0% {
+    transform: scale(1);
+    filter: hue-rotate(0deg) blur(0px);
+  }
+  50% {
+    transform: scale(1.5);
+    filter: hue-rotate(180deg) blur(2px);
+  }
+  100% {
+    transform: scale(2);
+    filter: hue-rotate(360deg) blur(5px);
+  }
+}
+
+.warp-message {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: #fff;
+}
+
+.warp-spinner {
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+.spinning-wrench {
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 15px var(--accent-cyan-glow));
+  animation: spinWrench 0.5s infinite linear;
+}
+
+@keyframes spinWrench {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.warp-message h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-blue) 70%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  animation: textPulse 1s infinite alternate;
+}
+
+.warp-message p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Button click animation */
+.clicked-anim {
+  animation: btnBlast 1.5s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes btnBlast {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(59, 130, 246, 0);
+  }
+  15% {
+    transform: scale(0.9);
+  }
+  30% {
+    transform: scale(1.15);
+    background: var(--accent-cyan) !important;
+    box-shadow: 0 0 50px var(--accent-cyan-glow), 0 0 100px var(--accent-blue-glow);
+    color: #000 !important;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Screen shake effect */
+#join.shake-active,
+.warp-overlay.active:not(.success) .warp-message {
+  animation: screenShake 0.4s infinite;
+}
+
+@keyframes screenShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+  40% { transform: translate(1px, -1px) rotate(0.5deg); }
+  60% { transform: translate(-2px, -1px) rotate(-0.2deg); }
+  80% { transform: translate(2px, 2px) rotate(0.2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Warp Speed Loading Progress Bar */
+.warp-progress-container {
+  width: 280px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  margin: 2rem auto 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.warp-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--accent-blue), var(--accent-cyan));
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+}
+
+.warp-overlay.active .warp-progress-bar {
+  animation: fillProgress 8.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fillProgress {
+  0% {
+    width: 0%;
+  }
+  20% {
+    width: 15%;
+  }
+  45% {
+    width: 40%;
+  }
+  75% {
+    width: 85%;
+  }
+  100% {
+    width: 100%;
   }
 }
