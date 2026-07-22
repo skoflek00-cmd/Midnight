@@ -622,12 +622,176 @@ section {
   color: #fb923c;
 }
 
+.card-num.purple {
+  color: #c084fc;
+}
+
+/* Card custom accent indicators for purple card */
+.casco-card.card-purple::before {
+  background: linear-gradient(90deg, #a855f7, #c084fc);
+}
+
+.casco-card.card-purple:hover {
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.15);
+}
+
+.card-purple .offer-item svg {
+  color: #a855f7;
+}
+
+.card-purple .card-btn {
+  background: transparent;
+  border: 1px solid #a855f7;
+  color: var(--text-primary);
+}
+
+.card-purple .card-btn:hover {
+  background: #a855f7;
+  color: #08080c;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+/* Price Badge Styles */
+.price-tag-container {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.price-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 1.25rem;
+  border-radius: 6px;
+  transform: skewX(-12deg);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: var(--transition);
+}
+
+/* 1. Sima kék cimke pulsing glow-val */
+.price-tag.blue-price {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  animation: blue-pulse 2s infinite ease-in-out;
+}
+
+@keyframes blue-pulse {
+  0% {
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 4px 22px rgba(59, 130, 246, 0.8);
+  }
+
+  100% {
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  }
+}
+
+/* 2. Színesen villogó cimke */
+.price-tag.flashing-price {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: rainbow-flash 3s infinite linear;
+}
+
+@keyframes rainbow-flash {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.5);
+  }
+
+  50% {
+    filter: hue-rotate(180deg) brightness(1.35);
+    box-shadow: 0 4px 25px rgba(6, 182, 212, 0.9);
+  }
+
+  100% {
+    filter: hue-rotate(360deg) brightness(1);
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.5);
+  }
+}
+
+/* 3. Színes szövegű cimke */
+.price-tag.colorful-text-price {
+  background: rgba(15, 15, 24, 0.85);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  animation: orange-border-glow 2.5s infinite ease-in-out;
+}
+
+.price-tag.colorful-text-price .price-text {
+  background: linear-gradient(90deg, #f97316, #ec4899, #3b82f6, #f97316);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-gradient-flow 3s linear infinite;
+}
+
+@keyframes text-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes orange-border-glow {
+  0% {
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+    border-color: rgba(249, 115, 22, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 4px 22px rgba(249, 115, 22, 0.6);
+    border-color: rgba(249, 115, 22, 0.8);
+  }
+
+  100% {
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+    border-color: rgba(249, 115, 22, 0.4);
+  }
+}
+
+/* 4. Egyedi árú cimke purple glow-val */
+.price-tag.custom-price {
+  background: linear-gradient(135deg, #7c3aed 0%, #c084fc 100%);
+  color: #ffffff;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  animation: purple-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes purple-glow {
+  0% {
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 4px 22px rgba(192, 132, 252, 0.8);
+  }
+
+  100% {
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+  }
+}
+
 .casco-card h3 {
   font-family: var(--font-heading);
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
   font-weight: 900;
   text-transform: uppercase;
   margin-bottom: 1rem;
+  white-space: nowrap;
 }
 
 .casco-card .card-subtitle {
@@ -711,6 +875,795 @@ section {
   background: #f97316;
   color: #08080c;
   box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+}
+
+@media (min-width: 1024px) {
+  #casco {
+    padding: 60px 0;
+    scroll-margin-top: 50px;
+  }
+
+  #prices {
+    padding: 60px 0;
+    scroll-margin-top: 80px;
+  }
+
+  #casco .section-header {
+    margin-bottom: 35px;
+  }
+
+  #casco .container,
+  #prices .container {
+    max-width: 1600px;
+  }
+
+  .casco-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .casco-card {
+    padding: 1.75rem 1.1rem;
+  }
+
+  .casco-card h3 {
+    font-size: clamp(1.1rem, 1.8vw, 2rem);
+  }
+
+  .price-tag-container {
+    margin-bottom: 1rem;
+  }
+
+  .casco-card .card-subtitle {
+    margin-bottom: 1.25rem;
+    min-height: auto;
+  }
+
+  .card-offers {
+    margin-bottom: 1.5rem;
+  }
+
+  .offer-item {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .card-badge {
+    font-size: clamp(0.6rem, 0.7vw, 0.75rem);
+    padding: 0.2rem 0.5rem;
+    top: 1.25rem;
+    right: 1.1rem;
+  }
+
+  .card-num {
+    font-size: clamp(0.7rem, 0.8vw, 0.85rem);
+  }
+}
+
+/* Prices Section */
+#prices {
+  scroll-margin-top: 80px;
+}
+
+.prices-section {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 100px 0;
+}
+
+.prices-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  position: relative;
+  --car-offset: 20px;
+  --car-width: 80px;
+  --car-height: 40px;
+}
+
+.prices-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.prices-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.price-block {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.price-block:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.main-table-block {
+  padding: 1.5rem 1.75rem;
+}
+
+.main-table-block .block-title {
+  margin-bottom: 1rem;
+}
+
+/* Accent top lines */
+.price-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  transition: var(--transition);
+}
+
+.price-block.border-cyan::before {
+  background: linear-gradient(90deg, var(--accent-cyan), #22d3ee);
+}
+
+.price-block.border-cyan:hover {
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.15);
+}
+
+.price-block.border-blue::before {
+  background: linear-gradient(90deg, var(--accent-blue), #93c5fd);
+}
+
+.price-block.border-blue:hover {
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+}
+
+.price-block.border-orange::before {
+  background: linear-gradient(90deg, #f97316, #fb923c);
+}
+
+.price-block.border-orange:hover {
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.15);
+}
+
+.price-block.border-purple::before {
+  background: linear-gradient(90deg, #a855f7, #c084fc);
+}
+
+.price-block.border-purple:hover {
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.15);
+}
+
+/* Card titles */
+.block-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+}
+
+.block-title.font-small {
+  font-size: 1rem;
+}
+
+.title-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.border-blue .title-icon {
+  color: var(--accent-blue);
+}
+
+.border-orange .title-icon {
+  color: #f97316;
+}
+
+.border-purple .title-icon {
+  color: #a855f7;
+}
+
+/* Tables */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  text-align: left;
+}
+
+.price-table tr {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  position: relative;
+}
+
+.price-table th {
+  padding: 0.6rem 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.price-table td {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+  z-index: 2;
+  /* Render text on top of the background overlay */
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Seamless Neon Hover Overlay on body rows */
+.price-table tbody tr::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  background: rgba(6, 182, 212, 0.06);
+  border: 1px solid rgba(6, 182, 212, 0.6);
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.price-table tbody tr:hover::before {
+  opacity: 1;
+}
+
+.price-table tbody tr:hover td {
+  color: #fff;
+  border-bottom-color: transparent;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* Neon glow on hover values */
+.price-table tbody tr:hover .price-val {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.9), 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.price-val {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.highlight-blue-text {
+  color: #60a5fa;
+}
+
+.highlight-cyan-text {
+  color: #22d3ee;
+}
+
+.highlight-purple-text {
+  color: #c084fc;
+}
+
+.highlight-row-blue td {
+  background: rgba(59, 130, 246, 0.03);
+}
+
+.highlight-row-blue:hover td {
+  background: rgba(59, 130, 246, 0.06) !important;
+}
+
+.highlight-row-cyan td {
+  background: rgba(6, 182, 212, 0.03);
+}
+
+.highlight-row-cyan:hover td {
+  background: rgba(6, 182, 212, 0.06) !important;
+}
+
+/* Price Lists */
+.price-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.price-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.price-list li span {
+  color: var(--text-secondary);
+}
+
+.price-list li strong {
+  color: var(--text-primary);
+}
+
+.price-list li.special-row {
+  background: rgba(59, 130, 246, 0.04);
+  margin: 0 -1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border-bottom: none;
+}
+
+.price-list li.special-row span {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Standalone Card Values */
+.price-single-value {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-style: italic;
+  color: #fb923c;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.price-single-value.highlight-purple-text {
+  color: #c084fc;
+}
+
+/* Centered Value Blocks (Szerelés & Forgalmi) */
+.centered-value-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100%;
+}
+
+.centered-value-block .block-title {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+.centered-value-block .price-single-value {
+  margin-top: 0;
+  width: 100%;
+}
+
+/* Running Neon Car Animation */
+.running-car {
+  position: absolute;
+  width: var(--car-width);
+  height: var(--car-height);
+  z-index: 10;
+  pointer-events: none;
+  animation: driveAroundDesktop 16s linear infinite;
+}
+
+.running-car svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Car Specific Colors & Delays (staggered by 4s on a 16s track) */
+.car-cyan {
+  color: var(--accent-cyan);
+  filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.85));
+  animation-delay: 0s;
+}
+
+.car-orange {
+  color: #f97316;
+  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.85));
+  animation-delay: -4s;
+}
+
+.car-blue {
+  color: var(--accent-blue);
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.85));
+  animation-delay: -8s;
+}
+
+.car-purple {
+  color: #a855f7;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.85));
+  animation-delay: -12s;
+}
+
+/* Exhaust Flame Styles */
+.flame-container {
+  position: absolute;
+  left: -6%;
+  top: 55%;
+  width: 32%;
+  height: 25%;
+  transform-origin: right center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  animation: nitroFlame 3s infinite ease-in-out;
+}
+
+.flame-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stagger flame bursts so they don't fire at the same time (3s cycle) */
+.car-cyan .flame-container {
+  animation-delay: 0.2s;
+}
+
+.car-orange .flame-container {
+  animation-delay: 0.9s;
+}
+
+.car-blue .flame-container {
+  animation-delay: 1.6s;
+}
+
+.car-purple .flame-container {
+  animation-delay: 2.3s;
+}
+
+@keyframes nitroFlame {
+
+  0%,
+  50% {
+    opacity: 0;
+    transform: scaleX(0) scaleY(0);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+
+  60% {
+    transform: scaleX(1.2) scaleY(0.9) skewY(2deg);
+  }
+
+  65% {
+    transform: scaleX(0.9) scaleY(1.1) skewY(-2deg);
+  }
+
+  70% {
+    transform: scaleX(1.3) scaleY(1) skewY(1deg);
+  }
+
+  75% {
+    transform: scaleX(1) scaleY(0.8) skewY(-1deg);
+  }
+
+  80% {
+    transform: scaleX(1.1) scaleY(1) skewY(0deg);
+  }
+
+  85% {
+    opacity: 1;
+    transform: scaleX(0.8) scaleY(0.8);
+  }
+
+  90%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0) scaleY(0);
+  }
+}
+
+/* Desktop Figure-8 Track (crosses vertically in the middle gap) */
+@keyframes driveAroundDesktop {
+
+  /* TOP-LEFT EDGE (driving right, outside) */
+  0% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  11% {
+    left: 52.4%;
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* Top-Gap Turn Down */
+  13% {
+    left: 52.4%;
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* DOWN THE GAP (wheels left, touching left block) */
+  21% {
+    left: 52.4%;
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* Bottom-Gap Turn Right (inside bottom path) */
+  23% {
+    left: 52.4%;
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* BOTTOM-RIGHT EDGE (driving right, inside, wheels down) */
+  32.5% {
+    left: calc(100% - var(--car-offset));
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* Bottom-Right Turn Up (exiting to outside right edge) */
+  34.5% {
+    left: calc(100% + var(--car-offset));
+    top: calc(100% + var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(270deg);
+  }
+
+  /* RIGHT EDGE (driving up, outside, wheels left) */
+  42.5% {
+    left: calc(100% + var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(270deg);
+  }
+
+  /* Top-Right Turn Left (outside top path) */
+  44.5% {
+    left: calc(100% + var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* TOP-RIGHT EDGE (driving left, outside, wheels down) */
+  54% {
+    left: 52.4%;
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* Top-Gap Turn Down */
+  56% {
+    left: 52.4%;
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* DOWN THE GAP (wheels left, touching left block) */
+  64% {
+    left: 52.4%;
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* Bottom-Gap Turn Left (inside bottom path) */
+  66% {
+    left: 52.4%;
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* BOTTOM-LEFT EDGE (driving left, inside, wheels down) */
+  77.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* Bottom-Left Turn Up (exiting to outside left edge) */
+  79.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(100% + var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(270deg);
+  }
+
+  /* LEFT EDGE (driving up, outside, wheels right) */
+  89.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(270deg);
+  }
+
+  /* Top-Left Turn Right to Loop */
+  100% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+}
+
+/* Mobile/Tablet Figure-8 Track (crosses horizontally in the middle stacked gap at 512px) */
+@keyframes driveAroundMobile {
+
+  /* TOP-LEFT EDGE (driving right, outside, wheels down) */
+  0% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  11% {
+    left: calc(100% + var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* Top-Right Turn Down */
+  13% {
+    left: calc(100% + var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* DOWN THE RIGHT EDGE TO MID GAP (wheels left) */
+  21% {
+    left: calc(100% + var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(1) rotate(90deg);
+  }
+
+  /* Mid-Right Turn Left (into horizontal gap) */
+  23% {
+    left: calc(100% + var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* ACROSS THE MIDDLE GAP (driving left, wheels down) */
+  32.5% {
+    left: calc(0% - var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* Mid-Left Turn Down (exiting to left edge) */
+  34.5% {
+    left: calc(0% - var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(90deg);
+  }
+
+  /* DOWN TO BOTTOM-LEFT (wheels right) */
+  42.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(90deg);
+  }
+
+  /* Bottom-Left Turn Right (inside bottom path) */
+  44.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* BOTTOM EDGE (driving right, inside, wheels down) */
+  54% {
+    left: calc(100% - var(--car-offset));
+    top: calc(100% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+
+  /* Bottom-Right Turn Up (exiting to right edge) */
+  56% {
+    left: calc(100% + var(--car-offset));
+    top: calc(100% + var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(-1) rotate(270deg);
+  }
+
+  /* UP TO MID GAP (wheels left) */
+  64% {
+    left: calc(100% + var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(270deg);
+  }
+
+  /* Mid-Right Turn Left (into horizontal gap) */
+  66% {
+    left: calc(100% + var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* ACROSS MIDDLE GAP (driving left, wheels down) */
+  77.5% {
+    left: calc(0% - var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(-1) rotate(0deg);
+  }
+
+  /* Mid-Left Turn Up (exiting to left edge) */
+  79.5% {
+    left: calc(0% - var(--car-offset));
+    top: 512px;
+    transform: translate(-50%, -50%) scaleX(1) rotate(270deg);
+  }
+
+  /* UP THE LEFT EDGE (wheels right) */
+  89.5% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(270deg);
+  }
+
+  /* Top-Left Turn Right to Loop */
+  100% {
+    left: calc(0% - var(--car-offset));
+    top: calc(0% - var(--car-offset));
+    transform: translate(-50%, -50%) scaleX(1) rotate(0deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .prices-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    --car-offset: 14px;
+    --car-width: 56px;
+    --car-height: 28px;
+  }
+
+  .main-table-block {
+    height: 500px;
+    box-sizing: border-box;
+  }
+
+  .running-car {
+    animation: driveAroundMobile 16s linear infinite;
+  }
+
+  .prices-row-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .price-block {
+    padding: 1.5rem 1rem;
+  }
 }
 
 /* Contact / Call-to-action */
@@ -1115,23 +2068,23 @@ footer {
   }
 
   nav.active {
-    max-height: 480px;
+    max-height: 430px;
     opacity: 1;
     visibility: visible;
-    padding: 1.5rem 0 2rem 0;
+    padding: 1.25rem 0 1.5rem 0;
   }
 
   nav ul {
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.1rem;
     width: 100%;
   }
 
   nav a {
     font-size: 1.1rem;
     display: block;
-    padding: 0.5rem 0;
+    padding: 0.35rem 0;
   }
 
   .mobile-only {
@@ -1145,7 +2098,7 @@ footer {
     display: block;
     background: var(--accent-blue);
     color: var(--text-primary);
-    padding: 0.8rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     border-radius: 8px;
     font-weight: 600;
     text-decoration: none;
@@ -1174,65 +2127,207 @@ footer {
   }
 }
 
-/* Back to Top Button */
-.back-to-top {
+/* Back to Top Button + Scroll Progress Ring */
+.scroll-progress-wrapper {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgba(15, 15, 24, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--accent-blue);
-  color: var(--text-primary);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
+  bottom: 22px;
+  right: 22px;
+  width: 62px;
+  height: 62px;
   z-index: 99;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 10px rgba(59, 130, 246, 0.1);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-.back-to-top svg {
-  width: 24px;
-  height: 24px;
-  transition: transform 0.3s ease;
-}
-
-.back-to-top.visible {
+.scroll-progress-wrapper.visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.back-to-top:hover {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 20px var(--accent-blue-glow);
-  transform: translateY(-5px);
+.scroll-progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-ring-track {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+.scroll-ring-fill {
+  stroke: #06b6d4;
+  transition: stroke-dashoffset 0.1s linear;
+  animation: ringColorCycle 4s linear infinite;
+}
+
+@keyframes ringColorCycle {
+  0% {
+    stroke: #06b6d4;
+  }
+
+  25% {
+    stroke: #7c3aed;
+  }
+
+  50% {
+    stroke: #f97316;
+  }
+
+  75% {
+    stroke: #3b82f6;
+  }
+
+  100% {
+    stroke: #06b6d4;
+  }
+}
+
+/* Border color cycles to match the ring */
+@keyframes btnBorderCycle {
+  0% {
+    border-color: #06b6d4;
+  }
+
+  25% {
+    border-color: #7c3aed;
+  }
+
+  50% {
+    border-color: #f97316;
+  }
+
+  75% {
+    border-color: #3b82f6;
+  }
+
+  100% {
+    border-color: #06b6d4;
+  }
+}
+
+/* Icon (arrow) color cycles to match the ring */
+@keyframes btnIconCycle {
+  0% {
+    color: #06b6d4;
+  }
+
+  25% {
+    color: #7c3aed;
+  }
+
+  50% {
+    color: #f97316;
+  }
+
+  75% {
+    color: #3b82f6;
+  }
+
+  100% {
+    color: #06b6d4;
+  }
+}
+
+/* Background fill cycles — revealed on hover via opacity */
+@keyframes btnBgCycle {
+  0% {
+    background: #06b6d4;
+  }
+
+  25% {
+    background: #7c3aed;
+  }
+
+  50% {
+    background: #f97316;
+  }
+
+  75% {
+    background: #3b82f6;
+  }
+
+  100% {
+    background: #06b6d4;
+  }
+}
+
+.back-to-top {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 15, 24, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid #06b6d4;
+  color: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  animation: btnBorderCycle 4s linear infinite;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Hidden cycling neon background — fades in on hover */
+.back-to-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #06b6d4;
+  animation: btnBgCycle 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+/* Arrow icon: cycles neon color in normal state */
+.back-to-top svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  color: #06b6d4;
+  animation: btnIconCycle 4s linear infinite;
+  transition: transform 0.3s ease, filter 0.25s ease;
+}
+
+/* Hover: reveal neon background, visually darken icon without stopping animation */
+.back-to-top:hover::before {
+  opacity: 1;
 }
 
 .back-to-top:hover svg {
+  filter: brightness(0);
   transform: translateY(-2px);
 }
 
 @media (max-width: 880px) {
+  .scroll-progress-wrapper {
+    bottom: 16px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+  }
+
   .back-to-top {
-    bottom: 20px;
-    right: 20px;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
   }
 
   .back-to-top svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -1270,7 +2365,7 @@ body.shake-active .warp-message {
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
+  background:
     radial-gradient(circle, transparent 20%, #000 80%),
     repeating-linear-gradient(0deg, rgba(59, 130, 246, 0.1) 0px, rgba(59, 130, 246, 0.1) 1px, transparent 1px, transparent 10px),
     repeating-linear-gradient(90deg, rgba(6, 182, 212, 0.1) 0px, rgba(6, 182, 212, 0.1) 1px, transparent 1px, transparent 10px);
@@ -1287,10 +2382,12 @@ body.shake-active .warp-message {
     transform: scale(1);
     filter: hue-rotate(0deg) blur(0px);
   }
+
   50% {
     transform: scale(1.5);
     filter: hue-rotate(180deg) blur(2px);
   }
+
   100% {
     transform: scale(2);
     filter: hue-rotate(360deg) blur(5px);
@@ -1316,8 +2413,13 @@ body.shake-active .warp-message {
 }
 
 @keyframes spinWrench {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .warp-message h2 {
@@ -1350,15 +2452,18 @@ body.shake-active .warp-message {
     transform: scale(1);
     box-shadow: 0 0 0 rgba(59, 130, 246, 0);
   }
+
   15% {
     transform: scale(0.9);
   }
+
   30% {
     transform: scale(1.15);
     background: var(--accent-cyan) !important;
     box-shadow: 0 0 50px var(--accent-cyan-glow), 0 0 100px var(--accent-blue-glow);
     color: #000 !important;
   }
+
   100% {
     transform: scale(0);
     opacity: 0;
@@ -1372,12 +2477,29 @@ body.shake-active .warp-message {
 }
 
 @keyframes screenShake {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(-2px, 2px) rotate(-0.5deg); }
-  40% { transform: translate(1px, -1px) rotate(0.5deg); }
-  60% { transform: translate(-2px, -1px) rotate(-0.2deg); }
-  80% { transform: translate(2px, 2px) rotate(0.2deg); }
-  100% { transform: translate(0, 0) rotate(0deg); }
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-2px, 2px) rotate(-0.5deg);
+  }
+
+  40% {
+    transform: translate(1px, -1px) rotate(0.5deg);
+  }
+
+  60% {
+    transform: translate(-2px, -1px) rotate(-0.2deg);
+  }
+
+  80% {
+    transform: translate(2px, 2px) rotate(0.2deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
 }
 
 /* Warp Speed Loading Progress Bar */
@@ -1408,15 +2530,19 @@ body.shake-active .warp-message {
   0% {
     width: 0%;
   }
+
   20% {
     width: 15%;
   }
+
   45% {
     width: 40%;
   }
+
   75% {
     width: 85%;
   }
+
   100% {
     width: 100%;
   }
